@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#145b43" />
+    <title>EV punjači u Srbiji</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚡</div>
+        <div>
+          <h1>EV punjači u Srbiji</h1>
+          <p>Pronađite najbližu stanicu za punjenje</p>
+        </div>
+      </div>
+
+      <form id="search">
+        <input
+          id="town"
+          type="search"
+          placeholder="Unesite grad, npr. Beograd"
+          value="Beograd"
+          aria-label="Naziv grada"
+        />
+        <label for="min-points">Broj priključaka:</label>
+        <select id="min-points">
+            <option value="0">Svi</option>
+            <option value="2">Najmanje 2</option>
+            <option value="4">Najmanje 4</option>
+            <option value="6">Najmanje 6</option>
+            <option value="8">Najmanje 8</option>
+        </select>
+        <button class="primary-button" type="submit">Pretraži grad</button>
+        <button id="show-serbia" type="button">Prikaži sve punjače u Srbiji</button>
+      </form>
+
+      <p id="status" role="status">Učitavanje punjača…</p>
+    </header>
+
+    <main class="workspace">
+      <section class="map-panel" aria-label="Mapa punjača">
+        <div id="map"></div>
+        <div class="map-hint">
+          Kliknite bilo gde na mapu da pronađete punjače u okolini te tačke.
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>Legenda markera</h2>
+            <span id="result-count">Učitavanje…</span>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-dot dot-verified"></span>
+              Verifikovan punjač
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-unverified"></span>
+              Nije verifikovan
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-unknown"></span>
+              Status nije poznat
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-center"></span>
+              Centar pretrage
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Punjači u blizini</h2>
+          <p class="section-subtitle">
+            Izaberite poluprečnik, pa kliknite na mapu ili pronađite svoju lokaciju.
+          </p>
+          <div class="nearby-controls">
+            <select id="radius" aria-label="Poluprečnik pretrage">
+              <option value="10">Poluprečnik: 10 km</option>
+              <option value="20" selected>Poluprečnik: 20 km</option>
+              <option value="30">Poluprečnik: 30 km</option>
+              <option value="50">Poluprečnik: 50 km</option>
+            </select>
+            <button id="locate" class="locate-button" type="button">
+              ◎ Moja lokacija
+            </button>
+          </div>
+        </section>
+
+        <section class="nearby-title">
+          <p id="nearby-count">Izaberite tačku na mapi</p>
+          <p id="nearby-help">
+            Kliknite na mapu ili upotrebite svoju trenutnu lokaciju.
+          </p>
+        </section>
+        <div id="nearby-list" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <footer>
+      Podaci: <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a>
+      · Mapa: &copy; OpenStreetMap contributors
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
